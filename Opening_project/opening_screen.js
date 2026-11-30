@@ -63,6 +63,12 @@ let charactersMet = [];
 let htmlPoints = 0;
 let htmlSceneIndex = 0;
 
+let cssPoints = 0;
+let cssSceneIndex = 0;
+
+let jsPoints = 0;
+let jsSceneIndex = 0;
+
 const characterNames = {
     html: "HTML",
     css: "CSS",
@@ -171,7 +177,7 @@ startButton.addEventListener("click", function() {
     showIntro();
 });
 
-// Show one intro scene before the player chooses a character
+// Intro scene before the player chooses a character
 function showIntro() {
     sceneHeading.textContent = "Friday Night - The Mixer";
     characterImage.hidden = true;
@@ -270,53 +276,14 @@ function showCharacterRoute(character) {
     characterImage.hidden = false;
     affectionText.textContent = "";
 
+    choices.innerHTML = "";
+
+    characterImage.hidden = false;
+    affectionText.textContent = "";
+
     // Okay I'll save this part for either Finn or Riley to work on. I think like 3-4 convos is enough, just refer back the doc I sent yall
     // CSS route
-    if (character === "css") {
-
-        sceneHeading.textContent = "Friday Night - The Mixer";
-        speakerName.textContent = characterNames.css;
-        characterImage.src = "../images/cssdefault.png";
-
-        dialogueText.textContent =
-            "Tch. Fine, whatever. I'm CSS. Let's just get this over with...";
-
-    }
-
-    // JavaScript route
-    else if (character === "js") {
-
-        sceneHeading.textContent = "Friday Night - The Mixer";
-        speakerName.textContent = characterNames.js;
-        characterImage.src = "../images/jsdefault.png";
-
-        dialogueText.textContent =
-            "Hey there! Haven't seen you around here before! I'm JavaScript, but friends call me JS!";
-
-    }
-
-    // Temporary ending for each character route
-    addButton("Continue", function() {
-
-        speakerName.textContent = characterNames[character];
-
-        dialogueText.textContent =
-            "It was nice talking with you! I should probably go check on my friends. See you around!";
-
-        characterImage.hidden = true;
-        choices.innerHTML = "";
-
-        addButton("Return to the Mixer", function() {
-
-            // Remember that this character was met
-            finishCharacterRoute(character);
-
-        });
-
-    });
-
-}
-
+  
 function showHtmlScene() {
     const scene = htmlStory[htmlSceneIndex];
 
@@ -372,6 +339,30 @@ function showHtmlEnding(ending) {
         finishCharacterRoute("html");
     });
 }
+
+
+    // Temporary ending for each character route
+    addButton("Continue", function() {
+
+        speakerName.textContent = characterNames[character];
+
+        dialogueText.textContent =
+            "It was nice talking with you! I should probably go check on my friends. See you around!";
+
+        characterImage.hidden = true;
+        choices.innerHTML = "";
+
+        addButton("Return to the Mixer", function() {
+
+            // Remember that this character was met
+            finishCharacterRoute(character);
+
+        });
+
+    });
+
+}
+
 
 function finishCharacterRoute(character) {
     if (!charactersMet.includes(character)) {
