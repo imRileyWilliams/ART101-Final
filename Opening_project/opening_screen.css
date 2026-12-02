@@ -208,7 +208,7 @@ body {
     overflow-y: auto;
 }
 
-#about-page, #how-to-play-page{
+#about-page, #how-to-play-page, #the-team-page {
     padding-top: var(--nav-height);
     /*background image*/
     background-image: url(../images/about-background.jpg);
@@ -250,7 +250,7 @@ body {
     justify-content: center;
      Background-color:#85fbff;
     max-width: 210px;
-    padding: 20px;
+   margin: auto;
     text-align: center;
     color:#063e3e;
     border-radius: 6px;

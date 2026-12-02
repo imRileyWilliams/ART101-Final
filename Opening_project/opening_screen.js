@@ -46,6 +46,7 @@ navTabs.forEach(function (tab){
         document.getElementById(pageId).classList.add("open");
         tab.classList.add("selected");
         openPageId = pageId;
+        
     });
 });
 
