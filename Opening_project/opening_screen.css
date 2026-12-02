@@ -259,13 +259,21 @@ body {
 
 }
 
-
-
-
 .page.open {
     display: block;
 }
 
+#about-page.open,
+#how-to-play-page.open {
+    display: flex;
+    text-align: center;
+}
+
+#about-how {
+    box-sizing: border-box;
+    width: min(100%, 720px);
+    text-align: center;
+}
 
 
 /* keep at the bottom */
