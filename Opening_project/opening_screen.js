@@ -171,38 +171,38 @@ const htmlStory = [
 ];
 const cssStory = [
 {
-        name: "HTML",
-        image: "htmlhappy.png",
-        text: "Hello! It's nice to meet you. My name is HTML. I hope you're enjoying the event!",
+        name: "CSS",
+        image: "cssannoyed.png",
+        text: "Tch. Fine, whatever. I'm CSS. Let's just get this over with...",
         next: "Continue"
     },
     {
-        name: "HTML",
-        image: "htmltalk.png",
-        text: "Are you a student here too? I actually help organize some of the campus events!",
+        name: "CSS",
+        image: "csstalk.png",
+        text: "I'm an art student. I mostly spend my time drawing or working on random designs. Not that you asked or anything...",
         next: "Continue"
     },
     {
         name: "You",
-        image: "htmlhappy.png",
-        text: "How do you respond?",
+        image: " ",
+        text: " ",
         options: [
             {
-                text: "You seem really nice! It's cute how involved you are.",
+                text: "I'd love to see your artwork sometime!",
                 points: 1,
                 image: "htmlshy.png"
             },
             {
-                text: "Wow, sounds like a lot of work. I'd hate that...",
+                text: "Oh, cool. Anyway, what else do you do?",
                 points: -1,
-                image: "htmlsad.png"
+                image: "cssannoyed.png"
             }
         ]
     },
     {
-        name: "HTML",
+        name: "CSS",
         image: "htmlconcern.png",
-        text: "Sometimes I spend so much time helping everyone else that I forget to do things for myself.",
+        text: "Man, I didn't really wanna come. My friend made me. I didn't think I'd actually have to talk to people.",
         next: "Continue"
     },
     {
@@ -211,65 +211,50 @@ const cssStory = [
         text: "What do you say?",
         options: [
             {
-                text: "You deserve a break too, you know.",
+                text: "It's okay. I'm a little nervous too." ,
                 points: 1,
-                image: "htmlhappy.png"
+                image: "cssamused.png"
             },
             {
-                text: "Well, you chose to be responsible.",
+                text: "Wow, aren't you ray of sunshine...",
                 points: -1,
-                image: "htmlsad.png"
+                image: "cssannoyed.png"
             }
         ]
     },
     {
-        name: "HTML",
-        image: "htmltalk.png",
-        text: "So, what do you enjoy doing in your free time? I like to study... Is that boring? I also like reading manga.",
+        name: "CSS",
+        image: "csstalk.png",
+        text: "Well, what do you think of this event?",
         next: "Continue"
     },
     {
         name: "You",
-        image: "htmllooking.png",
-        text: "What do you say?",
+        image: "csstalk.png",
+        text: " ",
         options: [
             {
-                text: "I don't think it's boring at all. It's great to see someone hardworking in their studies!",
+                text: "I'm happy I got to meet you. I'd love to see you again after this.",
                 points: 1,
-                image: "htmlhappy.png"
+                image: "cssamused.png"
             },
             {
-                text: "You should try something more fun, like going out with friends or playing games.",
+                text: "Honestly, I shouldn't be here. I'm not looking for something new.",
                 points: -1,
-                image: "htmlsad.png"
-            }
-        ]
-    },
-    {
-        name: "HTML",
-        image: "htmlshy.png",
-        text: "I've really enjoyed talking with you. Would you like to see me again?",
-        options: [
-            {
-                text: "I'd like to go on a date with you!",
-                ending: "romance"
-            },
-            {
-                text: "I think we'd be better as friends.",
-                ending: "friendship"
+                image: "cssannoyed.png"
             }
         ]
     }
 ];
 const jsStory = [
 {
-        name: "HTML",
+        name: "JS",
         image: "htmlhappy.png",
         text: "Hello! It's nice to meet you. My name is HTML. I hope you're enjoying the event!",
         next: "Continue"
     },
     {
-        name: "HTML",
+        name: "JS",
         image: "htmltalk.png",
         text: "Are you a student here too? I actually help organize some of the campus events!",
         next: "Continue"
@@ -292,7 +277,7 @@ const jsStory = [
         ]
     },
     {
-        name: "HTML",
+        name: "JS",
         image: "htmlconcern.png",
         text: "Sometimes I spend so much time helping everyone else that I forget to do things for myself.",
         next: "Continue"
@@ -311,44 +296,6 @@ const jsStory = [
                 text: "Well, you chose to be responsible.",
                 points: -1,
                 image: "htmlsad.png"
-            }
-        ]
-    },
-    {
-        name: "HTML",
-        image: "htmltalk.png",
-        text: "So, what do you enjoy doing in your free time? I like to study... Is that boring? I also like reading manga.",
-        next: "Continue"
-    },
-    {
-        name: "You",
-        image: "htmllooking.png",
-        text: "What do you say?",
-        options: [
-            {
-                text: "I don't think it's boring at all. It's great to see someone hardworking in their studies!",
-                points: 1,
-                image: "htmlhappy.png"
-            },
-            {
-                text: "You should try something more fun, like going out with friends or playing games.",
-                points: -1,
-                image: "htmlsad.png"
-            }
-        ]
-    },
-    {
-        name: "HTML",
-        image: "htmlshy.png",
-        text: "I've really enjoyed talking with you. Would you like to see me again?",
-        options: [
-            {
-                text: "I'd like to go on a date with you!",
-                ending: "romance"
-            },
-            {
-                text: "I think we'd be better as friends.",
-                ending: "friendship"
             }
         ]
     }
