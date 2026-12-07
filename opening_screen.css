@@ -115,13 +115,16 @@ body {
 
 /* Starting positions */
 #sprite1 {
-    left: 5%;
+    padding-right: 50%;
 }
 
 #sprite2 {
-    right: 5%;
+    padding-left: 50%
 }
 
+#sprite3{
+position: relative;
+}
 /*start button*/
 #start-zone {
     display: flex;

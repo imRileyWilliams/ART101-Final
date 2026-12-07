@@ -1,0 +1,194 @@
+{ 
+    "Characters": {
+        "HTML": {
+		"Default": "CharacterImages/HTMLDefault.png",
+        	"Happy": "CharacterImages/HTMLhappy.png",
+        	"Looking": "CharacterImages/HTMLlooking.png",
+        	"Concerned": "CharacterImages/HTMLconcern.png"
+        },
+        "CSS": {
+		"Default": "CharacterImages/CSSDefault.png",
+        	"Happy": "CharacterImages/CSShappy.png",
+        	"Looking": "CharacterImages/CSSlooking.png",
+        	"Concerned": "CharacterImages/CSSconcern.png"
+
+        },
+        "JS": {
+		"Default": "CharacterImages/JSDefault.png",
+        	"Happy": "CharacterImages/JShappy.png",
+        	"Looking": "CharacterImages/JSlooking.png",
+        	"Concerned": "CharacterImages/JSconcern.png"
+
+        }
+    },
+    
+"intro":{
+    "Background": "images/mixerbg.png",
+    "Pages"{
+    "Page0": {
+       "sceneHeading": "Friday Night - The Mixer",
+    "image": "",
+    "speakerName": "Narration",
+    "text": 
+        "Your friend Ilia invited you to a college mixer to help you move on from your breakup. After you arrive, Ilia points out three people they think you should meet."
+        }
+    }
+}
+
+"htmlStory" :{
+    "Background": "images/mixerbg.png",
+    "Pages": {
+    "Page1" : {
+        "name": "HTML",
+        "image": "htmlhappy.png",
+        "text": "Hello! It's nice to meet you. My name is HTML. I hope you're enjoying the event!",
+        "next": "Continue"
+    },
+     "Page2":{
+        "name": "HTML",
+        "image": "htmltalk.png",
+        "text": "Are you a student here too? I actually help organize some of the campus events!",
+        "next": "Continue"
+        },
+    "Page3":{
+        "name": "You",
+        "image": "htmlhappy.png",
+        "text": "How do you respond?",
+        "options": [
+            {
+                "text": "You seem really nice! It's cute how involved you are.",
+                "points": 1,
+                "image": "htmlshy.png"
+            },
+            {
+                "text": "Wow, sounds like a lot of work. I'd hate that...",
+                "points": -1,
+                "image": "htmlsad.png"
+            }
+        ]
+        
+    },
+    "Page4":{
+        "name": "HTML",
+        "image": "htmlconcern.png",
+        "text": "Sometimes I spend so much time helping everyone else that I forget to do things for myself.",
+        "next": "Continue"
+    },
+    "Page5":{
+        "name": "You",
+        "image": "htmllooking.png",
+        "text": "What do you say?",
+        "options": [
+            {
+                "text": "You deserve a break too, you know.",
+                "points": 1,
+                "image": "htmlhappy.png"
+            },
+            {
+                "text": "Well, you chose to be responsible.",
+                "points":-1,
+                "image": "htmlsad.png"
+            }
+        ]
+
+    },
+    "Page6":{
+        "name": "HTML",
+        "image": "htmltalk.png",
+        "text": "So, what do you enjoy doing in your free time? I like to study... Is that boring? I also like reading manga.",
+        "next": "Continue"
+    },
+    "Page7":{
+        "name": "You",
+        "image": "htmllooking.png",
+        "text": "What do you say?",
+        "options": [
+            {
+                "text": "I don't think it's boring at all. It's great to see someone hardworking in their studies!",
+                "points": 1,
+                "image": "htmlhappy.png"
+            },
+            {
+                "text": "You should try something more fun, like going out with friends or playing games.",
+                "points": -1,
+                "image": "htmlsad.png"
+            }
+        ]
+    },
+    "Page8":{
+        "name": "HTML",
+        "image": "htmlshy.png",
+        "text": "I've really enjoyed talking with you. Would you like to see me again?",
+        "options": [
+            {
+                "text": "I'd like to go on a date with you!",
+                "ending": "romance"
+            },
+            {
+                "text": "I think we'd be better as friends.",
+                "ending": "friendship"
+            }
+        ]
+    }
+}
+}
+
+}
+{
+"JSStory":{
+    "Pages"{
+        "Page0":{
+            "sceneHeading": "Friday Night - The Mixer",
+            "speakerName": "JavaScript",
+            "image": "jsdefault.png",
+            "text": "Hi, are you here for the blind date mixer too? That's so exciting!",
+                 "options": [
+            {
+                "text": "With you here, it really is exciting.",
+                "points": 1,
+                "image": "jsshy.png"
+            },
+            {
+                "text": "Honestly, I'm just here because my friend forced me.",
+                "points": -1,
+                "image": "jssad.png"
+            }
+        ]
+        },
+        "Page1":{
+            "speakerName": "JavaScript",
+            "text": "I'm part of the student government! I help organize campus activities. There's always something to do!",
+            "image": "jshappy.png",
+                  "options": [
+            {
+                "text": "Wow, you seem really passionate about your work!",
+                "points": 1,
+                "image": "jsshy.png"
+            },
+            {
+                "text": "Don't you ever get tired of doing so much?",
+                "points": -1,
+                "image": "jslooking.png"
+            }
+        ]
+        },
+        "Page2":{
+            "speakerName": "Javascript",
+            "image": "jstalk.png",
+            "text": "Well, how are you feeling about this event?"
+                        "options": [
+            {
+                "text": "I'm really enjoying this. Do you want to go somewhere else?",
+                "points": 1,
+                "image": "jsshy.png"
+            },
+            {
+                "text": "Honestly, I'm not really feeling this. I think I'll just head out.",
+                "points": -1,
+                "image": "jslooking.png"
+            }
+        ]
+        }
+        }
+        }
+}

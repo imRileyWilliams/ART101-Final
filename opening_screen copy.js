@@ -69,99 +69,7 @@ const characterNames = {
     js: "JavaScript"
 };
 
-// btw note to whoever is reading this: if this works fine, just copy and paste this code for the rest of the other charas
-const htmlStory = [
-    {
-        name: "HTML",
-        image: "htmlhappy.png",
-        text: "Hello! It's nice to meet you. My name is HTML. I hope you're enjoying the event!",
-        next: "Continue"
-    },
-    {
-        name: "HTML",
-        image: "htmltalk.png",
-        text: "Are you a student here too? I actually help organize some of the campus events!",
-        next: "Continue"
-    },
-    {
-        name: "You",
-        image: "htmlhappy.png",
-        text: "How do you respond?",
-        options: [
-            {
-                text: "You seem really nice! It's cute how involved you are.",
-                points: 1,
-                image: "htmlshy.png"
-            },
-            {
-                text: "Wow, sounds like a lot of work. I'd hate that...",
-                points: -1,
-                image: "htmlsad.png"
-            }
-        ]
-    },
-    {
-        name: "HTML",
-        image: "htmlconcern.png",
-        text: "Sometimes I spend so much time helping everyone else that I forget to do things for myself.",
-        next: "Continue"
-    },
-    {
-        name: "You",
-        image: "htmllooking.png",
-        text: "What do you say?",
-        options: [
-            {
-                text: "You deserve a break too, you know.",
-                points: 1,
-                image: "htmlhappy.png"
-            },
-            {
-                text: "Well, you chose to be responsible.",
-                points: -1,
-                image: "htmlsad.png"
-            }
-        ]
-    },
-    {
-        name: "HTML",
-        image: "htmltalk.png",
-        text: "So, what do you enjoy doing in your free time? I like to study... Is that boring? I also like reading manga.",
-        next: "Continue"
-    },
-    {
-        name: "You",
-        image: "htmllooking.png",
-        text: "What do you say?",
-        options: [
-            {
-                text: "I don't think it's boring at all. It's great to see someone hardworking in their studies!",
-                points: 1,
-                image: "htmlhappy.png"
-            },
-            {
-                text: "You should try something more fun, like going out with friends or playing games.",
-                points: -1,
-                image: "htmlsad.png"
-            }
-        ]
-    },
-    {
-        name: "HTML",
-        image: "htmlshy.png",
-        text: "I've really enjoyed talking with you. Would you like to see me again?",
-        options: [
-            {
-                text: "I'd like to go on a date with you!",
-                ending: "romance"
-            },
-            {
-                text: "I think we'd be better as friends.",
-                ending: "friendship"
-            }
-        ]
-    }
-];
+
 
 
 startButton.addEventListener("click", function() {
@@ -425,3 +333,4 @@ function addButton(buttonText, action) {
 
 }
 
+$
