@@ -184,13 +184,13 @@ const cssStory = [
     },
     {
         name: "You",
-        image: " ",
+        image: "csstalk.png",
         text: " ",
         options: [
             {
                 text: "I'd love to see your artwork sometime!",
                 points: 1,
-                image: "htmlshy.png"
+                image: "cssembarrass.png"
             },
             {
                 text: "Oh, cool. Anyway, what else do you do?",
@@ -201,14 +201,14 @@ const cssStory = [
     },
     {
         name: "CSS",
-        image: "htmlconcern.png",
+        image: "cssannoyed.png",
         text: "Man, I didn't really wanna come. My friend made me. I didn't think I'd actually have to talk to people.",
         next: "Continue"
     },
     {
         name: "You",
-        image: "htmllooking.png",
-        text: "What do you say?",
+        image: "cssdefault.png",
+        text: " ",
         options: [
             {
                 text: "It's okay. I'm a little nervous too." ,
@@ -235,13 +235,13 @@ const cssStory = [
         options: [
             {
                 text: "I'm happy I got to meet you. I'd love to see you again after this.",
-                points: 1,
-                image: "cssamused.png"
+                image: "cssembarrass.png",
+                ending: "romance"
             },
             {
                 text: "Honestly, I shouldn't be here. I'm not looking for something new.",
-                points: -1,
-                image: "cssannoyed.png"
+                image: "cssannoyed.png",
+                ending: "friendship"
             }
         ]
     }
@@ -249,53 +249,62 @@ const cssStory = [
 const jsStory = [
 {
         name: "JS",
-        image: "htmlhappy.png",
-        text: "Hello! It's nice to meet you. My name is HTML. I hope you're enjoying the event!",
+        image: "jsdefault.png",
+        text: "Hi, are you here for the blind date mixer too? That's so exciting!",
         next: "Continue"
     },
-    {
-        name: "JS",
-        image: "htmltalk.png",
-        text: "Are you a student here too? I actually help organize some of the campus events!",
-        next: "Continue"
-    },
-    {
+{
         name: "You",
-        image: "htmlhappy.png",
-        text: "How do you respond?",
+        image: "jshappy.png",
+        text: " ",
         options: [
             {
-                text: "You seem really nice! It's cute how involved you are.",
+                text: "With you here, it really is exciting.",
                 points: 1,
-                image: "htmlshy.png"
+                image: "jshappy.png"
             },
             {
-                text: "Wow, sounds like a lot of work. I'd hate that...",
+                text: "Honestly, I'm just here because my friend forced me.",
                 points: -1,
-                image: "htmlsad.png"
+                image: "jslooking.png"
             }
         ]
     },
     {
         name: "JS",
-        image: "htmlconcern.png",
-        text: "Sometimes I spend so much time helping everyone else that I forget to do things for myself.",
+        image: "jsdefault.png",
+        text: "I'm part of the student government! I help organize campus activities. There's always something to do!",
         next: "Continue"
     },
     {
         name: "You",
-        image: "htmllooking.png",
-        text: "What do you say?",
+        image: "jslooking.png",
+        text: " ",
         options: [
             {
-                text: "You deserve a break too, you know.",
+                text: "Wow, you seem really passionate about your work!",
                 points: 1,
-                image: "htmlhappy.png"
+                image: "jshappy.png"
             },
             {
-                text: "Well, you chose to be responsible.",
+                text: "Don't you ever get tired of doing so much?",
                 points: -1,
-                image: "htmlsad.png"
+                image: "jsdefault.png"
+            }
+        ]
+    },
+    {
+            name: "Javascript",
+            image: "jstalk.png",
+            text: "Well, how are you feeling about this event?",
+            options: [
+            {
+                text: "I'm really enjoying this. Do you want to go somewhere else?",
+               ending: "romance"
+            },
+            {
+                text: "Honestly, I'm not really feeling this. Maybe we can just be friends?",
+               ending: "friendship"
             }
         ]
     }
@@ -405,21 +414,19 @@ function showCharacterRoute(character) {
         cssPoints = 0;
         cssSceneIndex = 0;
         showcssScene();
+        return;
     }
     if (character === "js"){
         jsPoints = 0;
         jsSceneIndex = 0;
         showjsScene();
+        return;
     }
     choices.innerHTML = "";
 
     characterImage.hidden = false;
     affectionText.textContent = "";
 
-    choices.innerHTML = "";
-
-    characterImage.hidden = false;
-    affectionText.textContent = "";
 
     // Okay I'll save this part for either Finn or Riley to work on. I think like 3-4 convos is enough, just refer back the doc I sent yall
     // CSS route
@@ -487,7 +494,7 @@ function showcssScene() {
                 }
 
                 if (option.ending) {
-                    showHtmlEnding(option.ending);
+                    showcssEnding(option.ending);
                 } else {
                     cssSceneIndex++;
                     showcssScene();
@@ -508,7 +515,7 @@ function showjsScene() {
     sceneHeading.textContent = "Friday Night - The Mixer";
     speakerName.textContent = scene.name;
     characterImage.src = "../images/" + scene.image;
-    characterImage.alt = "JS character";
+    characterImage.alt = "js character";
     characterImage.hidden = false;
     dialogueText.textContent = scene.text;
     affectionText.textContent = "JS Affection: " + jsPoints;
@@ -528,7 +535,7 @@ function showjsScene() {
                 if (option.ending) {
                     showjsEnding(option.ending);
                 } else {
-                    jsIndex++;
+                    jsSceneIndex++;
                     showjsScene();
                 }
             });
@@ -556,29 +563,49 @@ function showHtmlEnding(ending) {
         finishCharacterRoute("html");
     });
 }
+function showcssEnding(ending) {
+    const hasRomanceEnding = ending === "romance" && cssPoints >= 2;
+
+    speakerName.textContent = hasRomanceEnding ? "Romance Ending" : "Friendship Ending";
+    characterImage.src = "../images/csshappy.png";
+    dialogueText.textContent = hasRomanceEnding
+        ? "H-Huh?! You actually want to see me again? ...Well, I guess I wouldn't mind."
+        : "Oh. Yeah, whatever. It's not like I was expecting anything... But we can still hang out.";
+    affectionText.textContent = "Final CSS Affection: " + cssPoints;
+    choices.innerHTML = "";
+
+    addButton("Return to the Mixer", function() {
+        finishCharacterRoute("css");
+    });
+}
+function showjsEnding(ending) {
+    const hasRomanceEnding = ending === "romance" && jsPoints >= 2;
+
+    speakerName.textContent = hasRomanceEnding ? "Romance Ending" : "Friendship Ending";
+    characterImage.src = "../images/jshappy.png";
+    dialogueText.textContent = hasRomanceEnding
+        ? "WAIT, REALLY?! YES! Okay, it's a date! I already have like ten ideas for what we could do!"
+        : "Aww, that's okay! I had a really fun time with you regardless.";
+    affectionText.textContent = "Final JS Affection: " + jsPoints;
+    choices.innerHTML = "";
+
+    addButton("Return to the Mixer", function() {
+        finishCharacterRoute("js");
+    });
+}
 
 
     // Temporary ending for each character route
-    addButton("Continue", function() {
 
-        speakerName.textContent = characterNames[character];
-
-        dialogueText.textContent =
-            "It was nice talking with you! I should probably go check on my friends. See you around!";
-
-        characterImage.hidden = true;
-        choices.innerHTML = "";
-
-        addButton("Return to the Mixer", function() {
+addButton("Return to the Mixer", function() {
 
             // Remember that this character was met
             finishCharacterRoute(character);
 
         });
 
-    });
+    };
 
-}
 
 
 function finishCharacterRoute(character) {
