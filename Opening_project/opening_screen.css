@@ -100,27 +100,25 @@ body {
 
 /*sprites*/
 .sprite {
-    position: absolute;       
-    bottom: 0;            
-    height: 80%;         
+    display:inline-flex;                
+    height: 200px;
+    width: 200px;         
     cursor: pointer;
+    
 }
 
 .sprite img {
-    display: block;
     width: auto;
-    height: 100%;
     cursor: pointer;
+    border: 3px solid rgba(26, 65, 118, 0.6);
+    background:rgb(247, 255, 2);
+    border-radius:95%;
+    object-fit: cover;
+    overflow:clip;
 }
 
 /* Starting positions */
-#sprite1 {
-    left: 5%;
-}
 
-#sprite2 {
-    right: 5%;
-}
 
 /*start button*/
 #start-zone {
@@ -146,8 +144,7 @@ body {
 }
 
 /*hover boxes*/
-.info1,
-.info2 {
+.info {
     position: absolute;
     top: 15%;
     width: 240px;
@@ -158,7 +155,7 @@ body {
     opacity: 0;              
     pointer-events: none;    
     transition: opacity 0.2s;
-    z-index: 5;
+z-index: 51;
 }
 
 .info1 h3,
@@ -170,6 +167,7 @@ body {
 .info2 p {
     margin: 0;
 }
+/* About Sprites */
 
 #sprite1 .info1 {
     left: 100%;
@@ -181,8 +179,8 @@ body {
     margin-right: 10px;
 }
 
-.sprite.active .info1,
-.sprite.active .info2 {
+.sprite.active .info
+{
     opacity: 1;
 }
 
@@ -209,7 +207,7 @@ body {
 }
 
 #about-page, #how-to-play-page, #the-team-page {
-    padding-top: var(--nav-height);
+    padding-top: auto;
     /*background image*/
     background-image: url(../images/about-background.jpg);
     background-repeat: no-repeat;
@@ -226,16 +224,16 @@ body {
     gap: 20px;
 
 }
-#about-how {
+.about-how {
 
     padding: 5px;
     background:#85fbff;
     border: solid rgba(26, 65, 118, 0.7) ;
     border-radius: 6px;
-    max-width: 100vh;
+    max-width: fit-content;
    font-size: larger;
    color: #063e3e;
-    
+    height:auto;
 }
 #abouth2 {
     Background-color:#85fbff;
