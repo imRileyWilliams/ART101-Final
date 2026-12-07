@@ -271,7 +271,16 @@ function showCharacterRoute(character) {
         showHtmlScene();
         return;
     }
-
+    if (character === "css"){
+        cssPoints = 0;
+        cssSceneIndex = 0;
+        showcssScene();
+    }
+    if (character = "js"){
+        jsPoints = 0;
+        jsSceneIndex = 0;
+        showjsScene();
+    }
     choices.innerHTML = "";
 
     characterImage.hidden = false;
@@ -324,7 +333,84 @@ function showHtmlScene() {
         showHtmlScene();
     });
 }
+function showcssScene() {
+    const scene = cssStory[cssSceneIndex];
 
+    sceneHeading.textContent = "Friday Night - The Mixer";
+    speakerName.textContent = scene.name;
+    characterImage.src = "../images/" + scene.image;
+    characterImage.alt = "CSS character";
+    characterImage.hidden = false;
+    dialogueText.textContent = scene.text;
+    affectionText.textContent = "CSS Affection: " + cssPoints;
+    choices.innerHTML = "";
+
+    if (scene.options) {
+        scene.options.forEach(function(option) {
+            addButton(option.text, function() {
+                if (option.points !== undefined) {
+                    cssPoints += option.points;
+                }
+
+                if (option.image) {
+                    characterImage.src = "../images/" + option.image;
+                }
+
+                if (option.ending) {
+                    showHtmlEnding(option.ending);
+                } else {
+                    cssSceneIndex++;
+                    showcssScene();
+                }
+            });
+        });
+        return;
+    }
+
+    addButton(scene.next, function() {
+        cssSceneIndex++;
+        showcssScene();
+    });
+}
+function showjsScene() {
+    const scene = jsStory[jsSceneIndex];
+
+    sceneHeading.textContent = "Friday Night - The Mixer";
+    speakerName.textContent = scene.name;
+    characterImage.src = "../images/" + scene.image;
+    characterImage.alt = "JS character";
+    characterImage.hidden = false;
+    dialogueText.textContent = scene.text;
+    affectionText.textContent = "JS Affection: " + jsPoints;
+    choices.innerHTML = "";
+
+    if (scene.options) {
+        scene.options.forEach(function(option) {
+            addButton(option.text, function() {
+                if (option.points !== undefined) {
+                    jsPoints += option.points;
+                }
+
+                if (option.image) {
+                    characterImage.src = "../images/" + option.image;
+                }
+
+                if (option.ending) {
+                    showjsEnding(option.ending);
+                } else {
+                    jsIndex++;
+                    showjsScene();
+                }
+            });
+        });
+        return;
+    }
+
+    addButton(scene.next, function() {
+        jsSceneIndex++;
+        showjsScene();
+    });
+}
 function showHtmlEnding(ending) {
     const hasRomanceEnding = ending === "romance" && htmlPoints >= 2;
 
